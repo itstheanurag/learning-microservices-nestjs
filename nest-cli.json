@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/uber/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/uber/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/uber",
+  "projects": {
+    "coordinates": {
+      "type": "application",
+      "root": "apps/coordinates",
+      "entryFile": "main",
+      "sourceRoot": "apps/coordinates/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/coordinates/tsconfig.app.json"
+      }
+    },
+    "core": {
+      "type": "library",
+      "root": "libs/core",
+      "entryFile": "index",
+      "sourceRoot": "libs/core/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/core/tsconfig.lib.json"
+      }
+    },
+    "riders": {
+      "type": "application",
+      "root": "apps/riders",
+      "entryFile": "main",
+      "sourceRoot": "apps/riders/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/riders/tsconfig.app.json"
+      }
+    }
+  }
+}
